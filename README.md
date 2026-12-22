@@ -194,10 +194,10 @@ Related: [#100](https://github.com/kristoff-it/superhtml/pull/100).
 ### Why doesn't SuperHTML report duplicate values in `[class]` as an error?
 The HTML spec defines the global `class` attribute as a space-separated list of tokens, as opposed to a space-separated list of *unique* tokens, like some other attributes are (e.g. `accesskey`).
 
-### Why is `<style>` under `<body>` an error? It works in all browsers!
-As far as I'm concerned, there is no good reason to forbid `<style>` in body, but that's what the HTML spec does.
+### Why is `<style>` under `<body>` allowed? It used to be an error!
+The HTML spec now allows `<style>` in the body as flow content, so SuperHTML accepts it there as well as in `<head>`.
 
-Related upstream issue: https://github.com/whatwg/html/issues/1605
+Related upstream change: https://github.com/whatwg/html/pull/13007
 
 ### Why does SuperHTML consider unclosed `<li>` elements an error?
 

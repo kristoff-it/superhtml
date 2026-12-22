@@ -6,11 +6,11 @@ const AttributeSet = Attribute.AttributeSet;
 pub const style: Element = .{
     .tag = .style,
     .model = .{
-        .categories = .{ .metadata = true },
+        .categories = .{ .metadata = true, .flow = true },
         .content = .{ .text = true },
     },
     .meta = .{
-        .categories_superset = .{ .metadata = true },
+        .categories_superset = .{ .metadata = true, .flow = true },
     },
     .attributes = .static,
     .content = .model,
