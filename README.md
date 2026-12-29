@@ -194,10 +194,18 @@ Related: [#100](https://github.com/kristoff-it/superhtml/pull/100).
 ### Why doesn't SuperHTML report duplicate values in `[class]` as an error?
 The HTML spec defines the global `class` attribute as a space-separated list of tokens, as opposed to a space-separated list of *unique* tokens, like some other attributes are (e.g. `accesskey`).
 
-### Why is `<style>` under `<body>` an error? It works in all browsers!
-As far as I'm concerned, there is no good reason to forbid `<style>` in body, but that's what the HTML spec does.
+### Why does SuperHTML report a `<style>` element in the body?
 
-Related upstream issue: https://github.com/whatwg/html/issues/1605
+SuperHTML currently validates `<style>` as metadata content. The
+[HTML standard](https://html.spec.whatwg.org/multipage/semantics.html#the-style-element)
+also permits `<style>` as the first child of its parent where flow content is
+expected. In the body, the stylesheet must follow the local scoping rules and
+cannot contain `@import`. A stylesheet containing just
+`@scope { p { color: navy; } }` is one example.
+
+SuperHTML currently reports this example as invalid nesting. See the
+[change to the HTML standard](https://github.com/whatwg/html/pull/13007) for the
+full requirements.
 
 ### Why does SuperHTML consider unclosed `<li>` elements an error?
 

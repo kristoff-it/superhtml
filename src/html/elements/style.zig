@@ -20,7 +20,7 @@ pub const style: Element = .{
     \\containing the `<style>` element.
     \\
     \\- [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/style)
-    \\- [HTML Spec](https://html.spec.whatwg.org/multipage/grouping-content.html#the-style-element)
+    \\- [HTML Spec](https://html.spec.whatwg.org/multipage/semantics.html#the-style-element)
     ,
 };
 
